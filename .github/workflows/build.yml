@@ -73,6 +73,12 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
       - uses: actions/upload-artifact@v4
+        if: env.SIGNED != 'yes'
+        with:
+          name: aab-to-sign
+          path: app/build/outputs/bundle/release/*.aab
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
         if: env.SIGNED == 'yes'
         with:
           name: PlayStore-aab
