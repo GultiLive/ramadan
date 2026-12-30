@@ -20,7 +20,7 @@
     const mins = [0, 30, 45, 60, 90];
     $('#bellBody').innerHTML =
       (s.notify ? '' : '<div class="need"><p><b>নোটিফিকেশন এখন বন্ধ।</b> চালু না করলে আজান, সাহরি ও ইফতারের সময় জানানো যাবে না।</p><button type="button" class="btn" data-do="askNotify">নোটিফিকেশন চালু করুন</button></div>') +
-      (s.notify && !s.exact ? '<div class="need"><p><b>ঠিক সময়ে জানাতে আরেকটা অনুমতি লাগবে।</b> না দিলে কয়েক মিনিট দেরি হতে পারে। যে পাতা খুলবে সেখানে “রমজান ২০২৭” চালু করুন।</p><button type="button" class="btn" data-do="askExact">অনুমতি দিন</button></div>' : '') +
+      (s.notify && !s.exact ? '<div class="need"><p><b>ঠিক সময়ে জানাতে আরেকটা অনুমতি লাগবে।</b> না দিলে নোটিফিকেশন এক ঘণ্টা পর্যন্ত দেরিতে আসতে পারে। যে পাতা খুলবে সেখানে “রমজান ২০২৭” চালু করুন।</p><button type="button" class="btn" data-do="askExact">অনুমতি দিন</button></div>' : '') +
       sw('azan', s.azan, 'আজান', 'পাঁচ ওয়াক্তের সময় হলে') +
       sw('iftar', s.iftar, 'ইফতার', 'রমজানে ইফতারের সময় হলে') +
       `<div class="pickmin"><b>সাহরির অ্যালার্ম</b><small>শেষ সময়ের কত মিনিট আগে জাগাবে</small><div class="mins">${mins.map(m => `<button type="button" data-set="sahri" data-to="${m}" aria-pressed="${s.sahri === m}">${m ? bn(m) : 'বন্ধ'}</button>`).join('')}</div></div>
