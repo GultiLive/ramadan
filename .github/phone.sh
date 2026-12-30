@@ -17,12 +17,10 @@ go 2-home 'jela=dhaka&bellAsked=1&now=2027-02-20T17:10' aj
 go 3-night 'jela=sylhet&mode=kuasha&bellAsked=1&now=2027-03-05T21:00' aj
 adb emu sensor set acceleration 0:0:9.81; adb emu sensor set magnetic-field 0:22:-40
 go 5-kibla 'jela=dhaka&mode=auto&bellAsked=1&now=2027-02-20T15:10' kibla
-for n in 1 2 3; do
-  go 6-dua-$n 'jela=dhaka&bellAsked=1' dua-iftar; focus dua-$n
-done
+go 6-dua 'jela=dhaka&bellAsked=1' dua-iftar; focus dua
 adb shell input keyevent KEYCODE_BACK; sleep 6; shot 7-back-once; focus back-once
 adb shell input keyevent KEYCODE_BACK; sleep 3; focus back-twice
-adb logcat -b all -d -v time | grep -i -E "ramadan|Fatal signal|DEBUG  |lowmemorykiller|crash" | grep -v -E "wm_task|dex2oat|PackageManager" | tail -400 > shots/events.txt
+adb logcat -b events -d | grep -E 'am_kill|am_crash|am_anr|am_proc_died' | grep ramadan > shots/events.txt
 # নোটিফিকেশন: ফোনের ঘড়ি এগিয়ে দিয়ে দেখা (সময় UTC, বাংলাদেশ ৬ ঘণ্টা এগিয়ে)
 go 8-now 'jela=dhaka&bellAsked=1' aj
 adb root; sleep 4
