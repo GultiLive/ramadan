@@ -72,12 +72,14 @@ jobs:
           name: debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - name: Bundle to sign outside GitHub
         if: env.SIGNED != 'yes'
-        with:
-          name: aab-to-sign
-          path: app/build/outputs/bundle/release/*.aab
-          retention-days: 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(mktemp -d) && cp app/build/outputs/bundle/release/*.aab "$D/1.0.$GITHUB_RUN_NUMBER.aab" && cd "$D"
+          git init -q -b ci-aab && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "1.0.$GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" ci-aab
       - uses: actions/upload-artifact@v4
         if: env.SIGNED == 'yes'
         with:
