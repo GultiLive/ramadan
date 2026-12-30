@@ -1,0 +1,4 @@
+12-30 16:18:17.656   504   957 I am_kill : [0,2223,com.tepanti.ramadan.test,0,stop com.tepanti.ramadan.test due to from pid 2552]
+12-30 16:18:28.641   504   564 I am_kill : [0,2563,com.tepanti.ramadan.test,0,stop com.tepanti.ramadan.test due to from pid 2662]
+12-30 16:18:39.806   504  1969 I am_kill : [0,2675,com.tepanti.ramadan.test,0,stop com.tepanti.ramadan.test due to from pid 2774]
+12-30 16:18:49.818   504  1590 I am_kill : [0,2786,com.tepanti.ramadan.test,0,stop com.tepanti.ramadan.test due to from pid 2882]
