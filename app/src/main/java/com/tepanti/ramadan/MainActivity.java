@@ -60,7 +60,6 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setTheme(R.style.App);
-        edgeToEdge();
         Alarms.channels(this);
         compass = new Compass(this, () -> getWindowManager().getDefaultDisplay().getRotation(),
                 (deg, flat, poor) -> js(String.format(Locale.US, "window.RMJHeading&&RMJHeading(%.1f,%b,%b)", deg, flat, poor)));
@@ -71,6 +70,7 @@ public final class MainActivity extends Activity {
             return in;
         });
         setContentView(root);
+        edgeToEdge(); // setContentView থিমের মান আবার বসায়, তাই এর পরে
         openWeb(getIntent());
         holdSplash();
         if (Build.VERSION.SDK_INT >= 33) {
@@ -142,23 +142,23 @@ public final class MainActivity extends Activity {
     }
 
     @SuppressWarnings("deprecation")
-    private void bars(boolean darkIcons, int background) {
+    private void bars(boolean darkTop, boolean darkBottom, int background) {
         root.setBackgroundColor(background);
         Store.prefs(this).edit().putInt("bg", background).apply();
         View d = getWindow().getDecorView();
         if (Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController c = d.getWindowInsetsController();
-            int both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-            if (c != null) c.setSystemBarsAppearance(darkIcons ? both : 0, both);
+            int top = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS, bottom = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            if (c != null) c.setSystemBarsAppearance((darkTop ? top : 0) | (darkBottom ? bottom : 0), top | bottom);
         } else {
-            int f = d.getSystemUiVisibility();
-            d.setSystemUiVisibility(darkIcons ? f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+            int f = d.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+            d.setSystemUiVisibility(f | (darkTop ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0) | (darkBottom ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
         }
     }
 
-    /** পাতা আঁকা শেষ না হওয়া পর্যন্ত শুরুর পর্দা থাকে, সর্বোচ্চ আড়াই সেকেন্ড */
+    /** পাতা আঁকা শেষ না হওয়া পর্যন্ত শুরুর পর্দা থাকে, সর্বোচ্চ এক সেকেন্ড */
     private void holdSplash() {
-        ui.postDelayed(() -> ready = true, 2500);
+        ui.postDelayed(() -> ready = true, 1000);
         root.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override
             public boolean onPreDraw() {
@@ -466,8 +466,8 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void bars(boolean darkIcons, int rgb) {
-            ui.post(() -> MainActivity.this.bars(darkIcons, 0xFF000000 | rgb));
+        public void bars(boolean darkTop, boolean darkBottom, int rgb) {
+            ui.post(() -> MainActivity.this.bars(darkTop, darkBottom, 0xFF000000 | rgb));
         }
     }
 }

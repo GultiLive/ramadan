@@ -63,8 +63,9 @@
   function bars() {
     const rgb = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
     const [r, g, b] = rgb(getComputedStyle($('.top')).color), p = rgb(getComputedStyle(document.body).backgroundColor);
-    const dark = r * .299 + g * .587 + b * .114 < 128, key = dark + p.join();
-    if (key !== last) { last = key; N.bars(dark, (p[0] << 16) | (p[1] << 8) | p[2]); }
+    const n = rgb(getComputedStyle($('.tabs')).backgroundColor), lum = c => c[0] * .299 + c[1] * .587 + c[2] * .114;
+    const dark = lum([r, g, b]) < 128, below = lum(n) > 128, key = [dark, below, p].join();
+    if (key !== last) { last = key; N.bars(dark, below, (p[0] << 16) | (p[1] << 8) | p[2]); }
   }
   new MutationObserver(() => setTimeout(bars, 700)).observe(root, { attributes: true, attributeFilter: ['data-rong'] });
   document.addEventListener('rmj:view', () => setTimeout(bars, 30));
