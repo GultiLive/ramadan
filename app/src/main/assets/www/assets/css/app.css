@@ -1,0 +1,36 @@
+/* শুধু অ্যাপের জন্য: পর্দার কিনারা ও নোটিফিকেশনের পাতা */
+:root{--sat:0px;--sab:0px}
+*{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+.ar,.uc,.mean,.dua p,.masala li,.steps p{-webkit-user-select:text;user-select:text}
+html{scroll-padding-top:calc(5rem + var(--sat))}
+.top{padding-top:calc(.55rem + var(--sat))}
+.now{padding-top:calc(9.3rem + var(--sat)*.8)}
+.orb{width:3.6rem;height:3.6rem;margin:calc(-1.8rem + var(--sat)) 0 0 -1.8rem}
+.foot{padding-bottom:calc(6.5rem + var(--sab))}
+.sheet{padding-bottom:calc(1.6rem + var(--sab));max-height:calc(94dvh - var(--sat))}
+.toast{bottom:calc(5.6rem + var(--sab))}
+@media(max-width:759px){.tabs{padding-bottom:var(--sab)}}
+.bell{display:flex;align-items:center;gap:.9rem;width:100%;margin-top:1.6rem;padding:.85rem 1rem;text-align:left;border-radius:.7rem;background:var(--accent);color:var(--on);line-height:1.4}
+.bell svg{flex:none;width:1.9rem;height:1.9rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bell b{display:block;font-size:1.05rem}
+.bell small{font-size:.86rem}
+.bell.on{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.bell.on svg{color:var(--accent)}
+.bell.on small{color:var(--soft)}
+.need{margin:.4rem 0 1rem;padding:1rem;border-radius:.6rem;border:2px solid var(--accent)}
+.tog,.pickmin{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.4}
+.pickmin{display:block}
+.tog b,.pickmin b{display:block;font-size:1.1rem}
+.tog small,.pickmin small{color:var(--soft);font-size:.88rem}
+.tog i{flex:none;position:relative;width:3.3rem;height:1.9rem;border-radius:1rem;background:color-mix(in srgb,var(--soft) 45%,var(--paper));transition:background .2s}
+.tog i::after{content:"";position:absolute;left:.22rem;top:.22rem;width:1.46rem;height:1.46rem;border-radius:50%;background:var(--panel);transition:transform .2s}
+.tog[aria-checked=true] i{background:var(--r)}
+.tog[aria-checked=true] i::after{transform:translateX(1.4rem)}
+.mins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin-top:.6rem}
+.mins button{min-height:2.8rem;border:1.5px solid var(--line);border-radius:.5rem;background:var(--panel);font-weight:650}
+.mins [aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.rowbtn{display:flex;flex-wrap:wrap;gap:.5rem}
+.rowbtn .btn{margin-top:.3rem}
+.fine.tight{margin-top:0}
+.sheet .more p{color:var(--soft)}

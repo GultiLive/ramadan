@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#0E1538</color>
+
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorAccent">#B35300</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">shortEdges</item>
+    </style>
+
+    <!-- অ্যাপ খোলার মুহূর্তের পর্দা -->
+    <style name="Launch" parent="App">
+        <item name="android:windowBackground">@drawable/launch</item>
+    </style>
+</resources>
